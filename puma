@@ -1,0 +1,30 @@
+#!/bin/sh
+
+. /etc/rc.subr
+. ~/.bash_profile
+
+name=app
+
+current=/home/user/current/reg
+shared=/home/user/shared/reg
+logs=$shared/logs-raw
+pidfile=$shared/pid
+sig_reload="USR1"
+
+extra_commands="reload"
+start_precmd=check
+checkconfig_cmd=check
+
+app_chdir=$current
+procname=ruby
+command="/usr/sbin/daemon"
+command_args="-f -p $pidfile -o $shared/logs-raw/e.current rails server"
+
+check() {
+ create_path="$logs $shared/public"
+ for path in $create_path; do
+  if [ ! -d "$path" ]; then mkdir -p "$path" ; fi
+ done
+}
+
+run_rc_command "$1"

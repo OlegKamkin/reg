@@ -1,0 +1,20 @@
+<div class="container">
+  <%= link_to 'Регистрация', root_path, class: 'button button-main'%>
+
+  <h2 class= "mt title">Вход</h2>
+
+  <p class="mt">Введите логин и пароль</p>
+
+  <div class="mt">
+    <%= form_with scope: :session, url: session_path, data: {turbo: false} do |form| %>
+      <p><%= form.label :login, 'Логин:' %></p>
+      <p><%= form.text_field :login, class: 'form_text_field' %></p>
+    
+      <p class="mt"><%= form.label :password, 'Пароль:' %></p>
+      <p><%= form.password_field :password, class: "form_text_field" %></p>
+
+      <p class= "mt"><%= form.submit 'Войти', class: "button button-main" %></p>
+    <% end %>
+  </div>
+
+</div>

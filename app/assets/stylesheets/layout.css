@@ -1,0 +1,16 @@
+body {
+  background: #A0C1D1;
+  display: flex;
+  justify-content: center;
+}
+.wrapper {
+  max-width: 800px;
+  margin: 40px;
+  width: 100%;
+}
+
+.container {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 3px;
+}

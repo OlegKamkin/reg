@@ -1,0 +1,18 @@
+<div class="container">
+  <%= link_to 'Вход', new_session_path, class: 'button button-main'%>
+
+  <h2 class=" mt title">Регистрация</h2>
+
+  <div class="mt">
+    <%= form_with model: @user do |form| %>
+      <p><%= form.label :login, 'Ваш логин:'%></p>
+      <p><%= form.text_field :login, class: 'form_text_field' %> </p>
+
+      <p class='mt'><%= form.label :password, 'Ваш пароль:'%></p>
+      <p><%= form.password_field :password, class: 'form_text_field' %> </p>
+
+      <p class='mt-lg'><%= form.submit 'Зарегистрироваться', class: 'button button-main' %></p>
+    <% end %>
+  </div>
+</div>
+      

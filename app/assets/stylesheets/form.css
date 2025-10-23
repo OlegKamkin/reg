@@ -1,0 +1,14 @@
+.form-text-area, .form_text_field {
+  border: 1px solid #E6EBE0;
+  padding: 7.5px 10px;
+}
+
+.form-text-area:focus, .form_text_field:focus {
+  background-color: #FFD6C0;
+  padding: 7.5px 10px;
+}
+
+.form-text-area {
+  box-sizing: border-box;
+  width: 100%;
+}
